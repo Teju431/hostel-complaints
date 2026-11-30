@@ -39,3 +39,13 @@ db-6d8f7c7b9c-6cxmg         1/1     Running   0          16m     10.244.2.5   de
 frontend-5c4b7cfd97-lfhc8   1/1     Running   0          2m19s   10.244.1.5   desktop-worker    <none>           <none>
 frontend-5c4b7cfd97-xkxdq   1/1     Running   0          2m20s   10.244.2.6   desktop-worker2   <none>           <none>
 ```
+
+## Part 6: Persistence Proof
+```bash
+kubectl delete pod -l app=db
+kubectl get pods -l app=db -o wide
+NAME                  READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+db-6d8f7c7b9c-57t6w   1/1     Running   0          34s   10.244.2.8   desktop-worker2   <none>           <none>
+curl -s http://localhost:8080/api/complaints
+
+```
