@@ -25,3 +25,17 @@ Images pushed (public):
 docker push realuser/hostel-backend:v1
 docker push realuser/hostel-frontend:v1
 ```
+
+## Part 5: Deploy to Kubernetes
+```bash
+kubectl create secret generic db-secret --from-literal=DB_USER=warden --from-literal=DB_PASSWORD=<password>
+kubectl create configmap db-init --from-file=init.sql=db/init.sql
+kubectl apply -f k8s/
+kubectl get pods -o wide
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+backend-fb8484f8c-lhvbp     1/1     Running   0          2m13s   10.244.2.7   desktop-worker2   <none>           <none>
+backend-fb8484f8c-pw9nx     1/1     Running   0          2m20s   10.244.1.4   desktop-worker    <none>           <none>
+db-6d8f7c7b9c-6cxmg         1/1     Running   0          16m     10.244.2.5   desktop-worker2   <none>           <none>
+frontend-5c4b7cfd97-lfhc8   1/1     Running   0          2m19s   10.244.1.5   desktop-worker    <none>           <none>
+frontend-5c4b7cfd97-xkxdq   1/1     Running   0          2m20s   10.244.2.6   desktop-worker2   <none>           <none>
+```
